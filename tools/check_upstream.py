@@ -25,12 +25,17 @@ WEB = "src/apps/dashboard/routes/plugins/plugin.tsx"
 # Re-reviewed 11 Sep 2026: e1e319c (PluginManager.cs, master) only skips
 # re-downloading plugin images that already exist on disk. No change to ABI
 # filtering, version ordering or first-row selection.
+# Re-reviewed 5 Dec 2026: ce2884c0 (InstallationManager.cs and PluginManager.cs,
+# master) keeps a Superseded plugin Superseded on catalog refresh and skips it for
+# auto-update; jellyfin-web d68d49e3 / 3a31627c only swap the Grid import and move
+# lint comments in plugin.tsx. No change to ABI filtering, version ordering or
+# first-row selection.
 PINNED = {
-    "jellyfin/jellyfin/master/Emby.Server.Implementations/Updates/InstallationManager.cs": "043173537a4a75f0cbfe676571f5e96140790eae00e83c58964d1cc6a19aee31",
-    "jellyfin/jellyfin/master/Emby.Server.Implementations/Plugins/PluginManager.cs": "5de68dbbe5d918c2cdfb4022fed8ffd6c07df625643a0f435269444505dccc70",
+    "jellyfin/jellyfin/master/Emby.Server.Implementations/Updates/InstallationManager.cs": "7204a5bf31f703a8b703039099166a18298ac7a352f2a7d5d742637ec386f416",
+    "jellyfin/jellyfin/master/Emby.Server.Implementations/Plugins/PluginManager.cs": "ba1c8605779dc1d1295a64dbbecd5b61125747e3b909b545d0575dd7befe441a",
     "jellyfin/jellyfin/master/Jellyfin.Api/Controllers/PackageController.cs": "4f161a98c2651af43e4ccea6cbaeda4a7c5cb4ac20258d9970a2380f6e45a34e",
     "jellyfin/jellyfin/master/MediaBrowser.Model/Updates/VersionInfo.cs": "86edb673ce08ec9c893153663fb9a5199a6e5c3ee4d60ed0827efac2a5809eca",
-    "jellyfin/jellyfin-web/master/src/apps/dashboard/routes/plugins/plugin.tsx": "c207e1a3448840f604520665ee035b374e7ea5151ca1a998b42315674dbc0c53",
+    "jellyfin/jellyfin-web/master/src/apps/dashboard/routes/plugins/plugin.tsx": "9abb705d6f9f240215d3897c33eb3efe78107ca1c4d5fa361a233b3c318ed39b",
     "jellyfin/jellyfin/release-10.11.z/Emby.Server.Implementations/Updates/InstallationManager.cs": "1433450b91ed4c73d8437392f14055ea20178c7b4d99378af2cef4de995a3c0a",
     "jellyfin/jellyfin/release-10.11.z/Emby.Server.Implementations/Plugins/PluginManager.cs": "ce6659d2326b92a784dfb7ab51398e5357f3aa5238e0f021881a808d3f42937b",
     "jellyfin/jellyfin/release-10.11.z/Jellyfin.Api/Controllers/PackageController.cs": "96b5ca5190b97699a083f967584c134f650e6afadbbee56fc0cb6e216303b99d",

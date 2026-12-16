@@ -1,4 +1,6 @@
 """The three plugins that share the n00bcodr manifest, and what a release of each looks like."""
+from jfversion import V
+
 PLUGINS = {
     "je": {
         "name": "Jellyfin Enhanced",
@@ -8,6 +10,7 @@ PLUGINS = {
         "targets": [("12.0.0.0", "Jellyfin.Plugin.JellyfinEnhanced_12.0.0.zip"),
                     ("10.11.0.0", "Jellyfin.Plugin.JellyfinEnhanced_10.11.0.zip")],
         "first_jf12": "12.0.0.0",   # every version from here on MUST have a 12.0.0.0 row (anti-jprm tripwire)
+        "last_jf10": "12.19.0.0",   # later versions are Jellyfin 12 only and MUST NOT have a 10.11.0.0 row
     },
     "jsinjector": {
         "name": "JavaScript Injector",
@@ -26,6 +29,13 @@ PLUGINS = {
         "first_jf12": "4.0.0.0",
     },
 }
+
+def targets_for(plugin, version):
+    """The (targetAbi, asset) pairs a release of `plugin` at `version` ships."""
+    last = plugin.get("last_jf10")
+    if last and V(version) > V(last):
+        return [t for t in plugin["targets"] if t[0] != "10.11.0.0"]
+    return plugin["targets"]
 
 # Every URL that must serve the unified manifest, as (checkout, relative path). Every plugin's
 # own repo serves the full 3-plugin catalog, not just its own package -- so all four checkouts

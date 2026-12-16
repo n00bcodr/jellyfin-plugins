@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Append one release of one plugin to the unified manifest: two entries per
-release (jf12 first, then jf10), checksums computed from the real GitHub assets.
+release (jf12 first, then jf10), or the jf12 entry alone once the plugin has
+dropped 10.11 (`last_jf10` in plugins.py), checksums computed from the real GitHub assets.
 
     python3 add_release.py <tag> [manifest.unified.json] [--plugin je|jsinjector|tweaks] [--changelog-file FILE] [--force]
 
@@ -18,7 +19,7 @@ import argparse, hashlib, json, os, subprocess, sys, tempfile, urllib.request
 from datetime import datetime, timezone
 from jfversion import V, require_four, with_banner
 
-from plugins import PLUGINS
+from plugins import PLUGINS, targets_for
 from validate_manifest import validate
 
 def md5_of(url):
@@ -38,7 +39,7 @@ def main():
     a = ap.parse_args()
     tag = require_four(a.tag, "tag")
     plugin = PLUGINS[a.plugin]
-    REPO, GUID, TARGETS = plugin["repo"], plugin["guid"], plugin["targets"]
+    REPO, GUID, TARGETS = plugin["repo"], plugin["guid"], targets_for(plugin, tag)
 
     with open(a.manifest, encoding="utf-8") as f:
         manifest = json.load(f)

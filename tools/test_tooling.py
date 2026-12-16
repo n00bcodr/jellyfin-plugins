@@ -4,6 +4,7 @@ import copy, json, os, unittest
 from jfversion import V, require_four, strip_banner, with_banner
 import build_unified_manifest as B
 import validate_manifest as VM
+from plugins import PLUGINS, targets_for
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -85,6 +86,22 @@ class FixtureProvenanceTests(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(g.read()).hexdigest(), digest, name)
 
 class TripwireTests(unittest.TestCase):
+    def test_releases_after_the_last_jf10_are_jf12_only(self):
+        with open(working_manifest(), encoding="utf-8") as f:
+            m = json.load(f)
+        guid = "f69e946a-4b3c-4e9a-8f0a-8d7c1b2c4d9b"
+        je = next(p for p in m if p["guid"] == guid)
+        row = copy.deepcopy(je["versions"][0])
+        row.update(version="99.0.0.0", targetAbi="12.0.0.0")
+        je["versions"].insert(0, row)
+        self.assertEqual(VM.tripwire(m), [])
+        je["versions"].insert(1, dict(row, targetAbi="10.11.0.0"))
+        self.assertTrue(any("99.0.0.0: has a 10.11.0.0 row" in b for b in VM.tripwire(m)))
+        plugin = PLUGINS["je"]
+        self.assertEqual([a for a, _ in targets_for(plugin, plugin["last_jf10"])], ["12.0.0.0", "10.11.0.0"])
+        self.assertEqual([a for a, _ in targets_for(plugin, "12.20.0.0")], ["12.0.0.0"])
+        self.assertEqual(len(targets_for(PLUGINS["tweaks"], "99.0.0.0")), 2)
+
     def test_jprm_collapse_is_caught(self):
         with open(working_manifest(), encoding="utf-8") as f:
             m = json.load(f)

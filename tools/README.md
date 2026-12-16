@@ -46,7 +46,7 @@ other three repos (the default `GITHUB_TOKEN` only has access to the repo the wo
 All three plugins share the manifest files, so every one of them follows this. Needs `gh auth login`.
 Tags are bare (`12.6.0.0`, no `v`).
 
-1. Tag and publish the GitHub release with **both** zips attached (`_12.0.0.zip` and `_10.11.0.zip`).
+1. Tag and publish the GitHub release with **both** zips attached (`_12.0.0.zip` and `_10.11.0.zip`).\n   Jellyfin Enhanced releases after 12.19.0.0 are Jellyfin 12 only and attach the `_12.0.0.zip` alone\n   (`last_jf10` in `plugins.py`).
 2. `python3 tools/add_release.py <tag> manifest.json --plugin je|jsinjector|tweaks` (default `je`;
    optionally `--changelog-file`. The GitHub release body is used otherwise, so drop the old "if you are
    on 12 use this other manifest" block and the ko-fi footer from the release template first, or pass

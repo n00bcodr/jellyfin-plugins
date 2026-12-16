@@ -6,14 +6,15 @@ the JE repo's manifest.json):
   1. the invariants Jellyfin's resolver depends on (build_unified_manifest.check)
   2. the anti-jprm tripwire: for each plugin, every version >= its first jf12 release has a
      12.0.0.0 row AND that row precedes the 10.11.0.0 row. jprm collapses pairs to one row; this
-     is what catches it.
+     is what catches it. A plugin with `last_jf10` set stops shipping 10.11 after that version:
+     later versions have the 12.0.0.0 row only.
   3. optional --checksums N: download the N newest assets per plugin and verify MD5.
 
     python3 validate_manifest.py <manifest.json> [--checksums 2]
 """
 import argparse, hashlib, sys, urllib.request, json
 from jfversion import V
-from plugins import PLUGINS
+from plugins import PLUGINS, targets_for
 from build_unified_manifest import check
 
 def md5_of(url):
@@ -41,9 +42,12 @@ def tripwire(manifest):
             if V(version) < V(plugin["first_jf12"]):
                 continue
             # jprm collapses a pair to ONE row; either survivor is wrong
-            for abi in ("12.0.0.0", "10.11.0.0"):
+            expected = [abi for abi, _ in targets_for(plugin, version)]
+            for abi in expected:
                 if abi not in abis:
                     bad.append(f"{plugin['name']} {version}: no {abi} row (jprm collapsed it?)")
+            if "10.11.0.0" in abis and "10.11.0.0" not in expected:
+                bad.append(f"{plugin['name']} {version}: has a 10.11.0.0 row, but releases after {plugin['last_jf10']} are Jellyfin 12 only")
             if "12.0.0.0" in abis and "10.11.0.0" in abis and abis["12.0.0.0"] > abis["10.11.0.0"]:
                 bad.append(f"{plugin['name']} {version}: 12.0.0.0 row listed AFTER the 10.11.0.0 row")
     return bad
@@ -78,7 +82,7 @@ def main():
                     print(f"  md5 ok  {plugin['name']} {v['version']}/{v['targetAbi']}")
     if bad:
         sys.exit("validation failed:\n  " + "\n  ".join(bad))
-    print(f"{a.manifest}: invariants ok, every post-jf12 version is paired and ordered")
+    print(f"{a.manifest}: invariants ok, every post-jf12 version has its expected rows in order")
 
 if __name__ == "__main__":
     main()

@@ -30,9 +30,12 @@ WEB = "src/apps/dashboard/routes/plugins/plugin.tsx"
 # auto-update; jellyfin-web d68d49e3 / 3a31627c only swap the Grid import and move
 # lint comments in plugin.tsx. No change to ABI filtering, version ordering or
 # first-row selection.
+# Re-reviewed 23 Dec 2026: 864a6ce5 (PluginManager.cs, master) only fixes a typo in a
+# comment (supercede -> supersede). No change to ABI filtering, version ordering or
+# first-row selection.
 PINNED = {
     "jellyfin/jellyfin/master/Emby.Server.Implementations/Updates/InstallationManager.cs": "7204a5bf31f703a8b703039099166a18298ac7a352f2a7d5d742637ec386f416",
-    "jellyfin/jellyfin/master/Emby.Server.Implementations/Plugins/PluginManager.cs": "ba1c8605779dc1d1295a64dbbecd5b61125747e3b909b545d0575dd7befe441a",
+    "jellyfin/jellyfin/master/Emby.Server.Implementations/Plugins/PluginManager.cs": "193bd5e306cf6926b10cdc31225a51b8a9daca3b6394b242293a25690c90c46b",
     "jellyfin/jellyfin/master/Jellyfin.Api/Controllers/PackageController.cs": "4f161a98c2651af43e4ccea6cbaeda4a7c5cb4ac20258d9970a2380f6e45a34e",
     "jellyfin/jellyfin/master/MediaBrowser.Model/Updates/VersionInfo.cs": "86edb673ce08ec9c893153663fb9a5199a6e5c3ee4d60ed0827efac2a5809eca",
     "jellyfin/jellyfin-web/master/src/apps/dashboard/routes/plugins/plugin.tsx": "9abb705d6f9f240215d3897c33eb3efe78107ca1c4d5fa361a233b3c318ed39b",

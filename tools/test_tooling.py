@@ -116,7 +116,10 @@ class TripwireTests(unittest.TestCase):
         self.assertTrue(any("12.5.0.0: no 10.11.0.0 row" in b for b in VM.tripwire(collapsed2)))
         swapped = copy.deepcopy(m)
         je = next(p for p in swapped if p["guid"] == "f69e946a-4b3c-4e9a-8f0a-8d7c1b2c4d9b")
-        je["versions"][0], je["versions"][1] = je["versions"][1], je["versions"][0]
+        # swap the two rows of a version that ships both ABIs (the newest versions are 12-only)
+        i12 = next(i for i, v in enumerate(je["versions"]) if v["version"] == "12.5.0.0" and v["targetAbi"] == "12.0.0.0")
+        i10 = next(i for i, v in enumerate(je["versions"]) if v["version"] == "12.5.0.0" and v["targetAbi"] == "10.11.0.0")
+        je["versions"][i12], je["versions"][i10] = je["versions"][i10], je["versions"][i12]
         self.assertTrue(any("listed AFTER" in b for b in VM.tripwire(swapped)))
 
 if __name__ == "__main__":
